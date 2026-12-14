@@ -1,0 +1,56 @@
+name: README Check
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "README.md"
+      - "assets/**"
+      - ".markdownlint-cli2.jsonc"
+      - ".github/workflows/readme-check.yml"
+  pull_request:
+    branches: ["main"]
+    paths:
+      - "README.md"
+      - "assets/**"
+      - ".markdownlint-cli2.jsonc"
+      - ".github/workflows/readme-check.yml"
+  # Evidence links point at other repositories, so they can break without a commit here.
+  schedule:
+    - cron: "30 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: readme-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  markdownlint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: DavidAnson/markdownlint-cli2-action@3ce8f712b5d8f31acd8e201be6d97e3d2bb23eb7 # v25.1.0
+        with:
+          globs: README.md
+
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # LinkedIn and LeetCode reject automated requests (HTTP 999 / 403), so they are excluded.
+      - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: >-
+            --verbose
+            --no-progress
+            --exclude 'linkedin\.com'
+            --exclude 'leetcode\.com'
+            README.md
+          fail: true

@@ -1,0 +1,11 @@
+{
+  "config": {
+    "default": true,
+    // Table rows and HTML blocks are intentionally long.
+    "MD013": false,
+    // The profile README uses HTML for the centered banner and link bar.
+    "MD033": false,
+    // The README starts with the banner image, not a heading.
+    "MD041": false
+  }
+}
