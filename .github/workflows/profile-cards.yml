@@ -43,7 +43,10 @@ jobs:
       - name: Fetch public GitHub data
         run: node profile/fetch.mjs
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Optional PROFILE_TOKEN (read-only access to your own repositories) adds private
+          # contributions as counts, so the graph matches the one you see on your profile.
+          # Without it, the built-in token reads public data only.
+          GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
 
       - name: Render cards and README
         run: node profile/render.mjs

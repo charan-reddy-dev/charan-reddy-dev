@@ -67,11 +67,16 @@ export function calendarWeeks(days) {
   return weeks;
 }
 
-/** GitHub-style levels: 0 for no contributions, then quartiles of the busiest day. */
-export function levelFor(count, max) {
-  if (!count) return 0;
-  if (max <= 4) return Math.min(4, count);
-  return Math.min(4, 1 + Math.floor(((count - 1) / max) * 4));
+/**
+ * The profile graph's shading: 0 for no contributions, then levels 1-4 by quartile of the
+ * account's own *active* days, so one very busy day does not wash every other day out.
+ */
+export function quartileLevels(days) {
+  const active = days.map((d) => d.count).filter(Boolean).sort((a, b) => a - b);
+  if (!active.length) return () => 0;
+  const q = (p) => active[Math.min(active.length - 1, Math.floor(p * active.length))];
+  const [q1, q2, q3] = [q(0.25), q(0.5), q(0.75)];
+  return (count) => (!count ? 0 : count <= q1 ? 1 : count <= q2 ? 2 : count <= q3 ? 3 : 4);
 }
 
 export function streaks(days) {

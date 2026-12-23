@@ -112,6 +112,7 @@
     { "label": "Instagram", "handle": "@charan.kumar.reddyb", "url": "https://www.instagram.com/charan.kumar.reddyb/", "icon": "instagram" },
     { "label": "GitHub", "handle": "charan-reddy-dev", "url": "https://github.com/charan-reddy-dev", "icon": "github" },
     { "label": "LinkedIn", "handle": "b-charan-kumar-reddy", "url": "https://www.linkedin.com/in/b-charan-kumar-reddy/", "icon": "linkedin", "fallback": "linkedin" },
+    { "label": "X", "handle": "@Charan8reddy", "url": "https://x.com/Charan8reddy", "icon": "x" },
     { "label": "Email", "handle": "charan.workmaill@gmail.com", "url": "mailto:charan.workmaill@gmail.com", "icon": "mail", "fallback": "mail" }
   ],
   "portfolio": "https://bcharan.vercel.app/",
