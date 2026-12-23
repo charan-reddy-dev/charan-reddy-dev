@@ -1,0 +1,140 @@
+{
+  "$comment": "The only file to edit. Run `npm run build` (or let the workflow do it) to redraw every card and README.md.",
+  "username": "charan-reddy-dev",
+  "header": {
+    "name": "CHARAN",
+    "role": "Distributed systems & AI infrastructure engineer",
+    "tagline": "SDE · FDE · AI-Infra · B.Tech CSE '27 · open to SDE-I / SWE-I roles",
+    "location": "Bengaluru, India"
+  },
+  "photo": {
+    "file": "photo.jpg",
+    "crop": { "left": 167, "top": 88, "size": 440 },
+    "alt": "Charan's face drawn as a 40 by 40 grid of red squares"
+  },
+  "about": [
+    { "message": "harden a multi-agent research system: degraded boot, run inspector, chaos suite", "when": "today" },
+    { "message": "ship raftkv: Raft KV store that keeps committing with 2 of 5 nodes down", "when": "this week" },
+    { "message": "stream CDC into an Iceberg lakehouse with 0 duplicate rows after crash replay", "when": "this week" },
+    { "message": "cut die-face creation at General Motors from 18 hours to 5 minutes per panel", "when": "at GM" },
+    { "message": "cut LLM inference latency 36% with INT8 quantization and prompt caching", "when": "Labmentix" },
+    { "message": "init: first commit, building backends in public", "when": "2024" }
+  ],
+  "experience": [
+    {
+      "company": "General Motors",
+      "role": "AI/ML & Automation Engineer Intern · Manufacturing Engineering",
+      "where": "Bengaluru",
+      "impact": [
+        { "label": "die-face creation per panel", "before": { "value": 1080, "text": "18 h" }, "after": { "value": 5, "text": "5 min" } },
+        { "label": "CAD surface review, adopted by 7 engineers", "saved": { "value": 47, "text": "~47 h/month saved" } }
+      ]
+    },
+    {
+      "company": "Labmentix",
+      "role": "LLM inference & tooling",
+      "where": "Remote",
+      "impact": [
+        { "label": "LLM inference latency", "before": { "value": 2.5, "text": "2.5 s" }, "after": { "value": 1.6, "text": "1.6 s" } },
+        { "label": "root-cause triage time", "before": { "value": 100, "text": "1.0x" }, "after": { "value": 40, "text": "0.4x" } }
+      ]
+    }
+  ],
+  "stack": [
+    { "name": "Python", "icon": "python" },
+    { "name": "C++", "icon": "cplusplus" },
+    { "name": "Java", "icon": "openjdk" },
+    { "name": "TypeScript", "icon": "typescript" },
+    { "name": "FastAPI", "icon": "fastapi" },
+    { "name": "gRPC", "icon": "grpc", "fallback": "rpc" },
+    { "name": "Redis", "icon": "redis" },
+    { "name": "PostgreSQL", "icon": "postgresql" },
+    { "name": "Kafka", "icon": "apachekafka" },
+    { "name": "Spark", "icon": "apachespark" },
+    { "name": "Airflow", "icon": "apacheairflow" },
+    { "name": "LangGraph", "icon": "langgraph" },
+    { "name": "PyTorch", "icon": "pytorch" },
+    { "name": "Docker", "icon": "docker" },
+    { "name": "Actions", "icon": "githubactions" },
+    { "name": "Prometheus", "icon": "prometheus" }
+  ],
+  "projects": [
+    {
+      "repo": "Agent-Orchestration-System-",
+      "name": "Agent Orchestration System",
+      "description": "Human-in-the-loop multi-agent research: LangGraph planner, researchers, writer and reviewer with version-bound approval gates.",
+      "language": "Python",
+      "tags": ["langgraph", "postgres", "hitl"],
+      "proof": "70/70 citations valid · p99 183.9 ms, 0 errors"
+    },
+    {
+      "repo": "Octoscale-URL-Shortener",
+      "name": "Octoscale URL Shortener",
+      "description": "Distributed URL shortener with atomic Redis ZSET + Lua sliding-window rate limiting and async PostgreSQL pooling.",
+      "language": "Python",
+      "tags": ["redis", "lua", "system-design"],
+      "proof": "2,404.8 req/s · p99 219.9 ms · 0% errors"
+    },
+    {
+      "repo": "Multi-Agent-LLM-Orchestration",
+      "name": "Multi-Agent LLM Orchestration",
+      "description": "Planner-Executor-Verifier-Refiner DAG engine that locks factual anchors and routes across multiple LLMs.",
+      "language": "Python",
+      "tags": ["llm", "dag", "agents"],
+      "proof": "38 offline tests · anchors verified verbatim"
+    },
+    {
+      "repo": "Real-Time-Vehicle-Telemetry-Anomaly-Detection-Edge-ML-Optimization",
+      "name": "Vehicle Telemetry Anomalies",
+      "description": "Per-vehicle XGBoost window models over PySpark streaming state, served with ONNX Runtime on an edge CPU budget.",
+      "language": "Python",
+      "tags": ["xgboost", "onnx", "pyspark"],
+      "proof": "F1 0.962 · 0.027 ms per prediction · 109 tests"
+    },
+    {
+      "repo": "Smart-Loan-Recovery-System-with-Machine-Learning-",
+      "name": "Smart Loan Recovery",
+      "description": "Leak-free credit risk (PD, LGD, EAD, expected loss) and recovery prioritisation with SHAP explanations.",
+      "language": "Python",
+      "tags": ["credit-risk", "shap", "lightgbm"],
+      "proof": "caught a 93.5%-accuracy leak, rebuilt leak-free"
+    },
+    {
+      "repo": "ticketlens",
+      "name": "TicketLens",
+      "description": "IT ticket triage comparing TF-IDF + LR, a Keras CNN and DistilBERT + LoRA, served by FastAPI with PII scrubbing.",
+      "language": "Python",
+      "tags": ["nlp", "distilbert", "lora"],
+      "proof": "3 models, 1 test set · 66 tests · live demo"
+    }
+  ],
+  "links": [
+    { "label": "Instagram", "handle": "@charan.kumar.reddyb", "url": "https://www.instagram.com/charan.kumar.reddyb/", "icon": "instagram" },
+    { "label": "GitHub", "handle": "charan-reddy-dev", "url": "https://github.com/charan-reddy-dev", "icon": "github" },
+    { "label": "LinkedIn", "handle": "b-charan-kumar-reddy", "url": "https://www.linkedin.com/in/b-charan-kumar-reddy/", "icon": "linkedin", "fallback": "linkedin" },
+    { "label": "Email", "handle": "charan.workmaill@gmail.com", "url": "mailto:charan.workmaill@gmail.com", "icon": "mail", "fallback": "mail" }
+  ],
+  "portfolio": "https://bcharan.vercel.app/",
+  "languages": {
+    "$comment": "Notebook bytes are mostly saved outputs (images, tables), not code; excluded languages are named on the card.",
+    "exclude": ["Jupyter Notebook"]
+  },
+  "footer": { "command": "git push origin main", "done": "Everything up-to-date" },
+  "theme": {
+    "light": {
+      "card": "#FBF3EC",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "muted": "#7A5E5A",
+      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+    },
+    "dark": {
+      "card": "#140A0B",
+      "border": "#2E1A1C",
+      "text": "#FBF3EC",
+      "muted": "#A98F8B",
+      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+    }
+  },
+  "loopSeconds": 12
+}
