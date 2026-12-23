@@ -35,7 +35,8 @@ async function graphql(query, variables) {
 async function rest(path) {
   for (let attempt = 0; attempt < 3; attempt++) {
     const res = await fetch(`https://api.github.com${path}`, { headers });
-    if (res.status === 403 || res.status === 429) {
+    const limited = res.status === 429 || (res.status === 403 && (res.headers.get("x-ratelimit-remaining") === "0" || res.headers.has("retry-after")));
+    if (limited) {
       const wait = Number(res.headers.get("retry-after") ?? 20);
       console.log(`fetch: rate limited on ${path.split("?")[0]}, waiting ${wait}s`);
       await new Promise((r) => setTimeout(r, wait * 1000));
@@ -49,8 +50,10 @@ async function rest(path) {
 
 const now = new Date();
 const to = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 23, 59, 59));
+// Like the profile graph: from the Sunday of the week that began a year ago, through today.
 const from = new Date(to);
-from.setUTCDate(from.getUTCDate() - 364);
+from.setUTCDate(from.getUTCDate() - 365);
+from.setUTCDate(from.getUTCDate() - from.getUTCDay());
 from.setUTCHours(0, 0, 0, 0);
 const day = (d) => d.toISOString().slice(0, 10);
 
@@ -69,7 +72,7 @@ query($login: String!, $from: DateTime!, $to: DateTime!, $cursor: String) {
       totalCount
       pageInfo { hasNextPage endCursor }
       nodes {
-        name url description stargazerCount isArchived
+        name url description stargazerCount isArchived createdAt
         primaryLanguage { name }
         repositoryTopics(first: 10) { nodes { topic { name } } }
         languages(first: 20, orderBy: { field: SIZE, direction: DESC }) { edges { size node { name color } } }
@@ -119,21 +122,76 @@ const search = async (kind, query, dateOf) => {
 };
 const allCommits = await rest(`/search/commits?q=${encodeURIComponent(`author:${login}`)}&per_page=1`);
 
-// The contribution calendar can come back empty for an account whose commits search does find
-// (observed for this account in 2026). Then the year is rebuilt from what search returns: public
-// commits by author date, and pull requests and issues by creation date.
+/**
+ * Contributions in private repositories, as GitHub counts them in the owner's own graph: commits
+ * on the default branch, repositories created, pull requests and issues opened. Only dates are
+ * kept; no private repository name or content leaves this function. Needs a token of the account
+ * itself that can read its private repositories (PROFILE_TOKEN in the workflow); the workflow's
+ * built-in token cannot, and then nothing is added.
+ */
+async function privateContributions(fromDay, toDay) {
+  let owned;
+  try {
+    const me = await rest("/user");
+    if (me.login?.toLowerCase() !== login.toLowerCase()) return { available: false, dates: [] };
+    owned = [];
+    for (let page = 1; page <= 10; page++) {
+      const batch = await rest(`/user/repos?visibility=private&affiliation=owner&per_page=100&page=${page}`);
+      owned.push(...batch);
+      if (batch.length < 100) break;
+    }
+  } catch {
+    return { available: false, dates: [] };
+  }
+  const dates = [];
+  for (const repo of owned) {
+    if (repo.fork) continue;
+    const created = repo.created_at.slice(0, 10);
+    if (created >= fromDay && created <= toDay) dates.push(created);
+    for (let page = 1; page <= 10; page++) {
+      let batch;
+      try {
+        batch = await rest(
+          `/repos/${repo.full_name}/commits?author=${login}&since=${fromDay}T00:00:00Z&until=${toDay}T23:59:59Z&per_page=100&page=${page}`,
+        );
+      } catch {
+        break; // empty repositories answer 409
+      }
+      dates.push(...batch.map((c) => c.commit.author.date.slice(0, 10)));
+      if (batch.length < 100) break;
+    }
+  }
+  const items = await search("issues", `author:${login} is:private created:${fromDay}..${toDay}`, (i) => i.created_at.slice(0, 10));
+  dates.push(...items.dates);
+  return { available: true, dates };
+}
+let privateIncluded = false;
+
+// The contribution calendar comes back empty when GitHub hides an account's activity from
+// everyone but its owner (seen for this account in 2026: anonymous visitors and the API get 0,
+// while the signed-in owner sees the real graph). Then the year is rebuilt from public data by
+// GitHub's own rules for what counts: commits (author date), pull requests and issues opened
+// (creation date), and repositories created. When the calendar is visible again it is used as is.
 if (collection.contributionCalendar.totalContributions === 0 && allCommits.total_count > 0) {
   const range = `${day(from)}..${day(to)}`;
   const commits = await search("commits", `author:${login} author-date:${range}`, (i) => i.commit.author.date.slice(0, 10));
   const prs = await search("issues", `author:${login} type:pr created:${range}`, (i) => i.created_at.slice(0, 10));
   const issues = await search("issues", `author:${login} type:issue created:${range}`, (i) => i.created_at.slice(0, 10));
+  const created = repos.map((r) => r.createdAt.slice(0, 10)).filter((d) => d >= day(from) && d <= day(to));
   const counts = new Map();
-  for (const d of [...commits.dates, ...prs.dates, ...issues.dates]) counts.set(d, (counts.get(d) ?? 0) + 1);
+  for (const d of [...commits.dates, ...prs.dates, ...issues.dates, ...created]) counts.set(d, (counts.get(d) ?? 0) + 1);
+  const hidden = await privateContributions(day(from), day(to));
+  for (const d of hidden.dates) counts.set(d, (counts.get(d) ?? 0) + 1);
   days = [];
   for (let d = new Date(from); d <= to; d.setUTCDate(d.getUTCDate() + 1)) days.push({ date: day(d), count: counts.get(day(d)) ?? 0 });
   calendarSource = "search";
+  privateIncluded = hidden.available;
   console.log(
-    `fetch: contribution calendar was empty; rebuilt from search (${commits.dates.length} commits, ${prs.dates.length} PRs, ${issues.dates.length} issues in the last year)`,
+    `fetch: contribution calendar is hidden (0); rebuilt from public data: ${commits.dates.length} commits, ` +
+      `${prs.dates.length} PRs, ${issues.dates.length} issues, ${created.length} repositories created in the last year` +
+      (hidden.available
+        ? `; plus ${hidden.dates.length} private contributions (counts only)`
+        : "; private contributions not readable with this token (set PROFILE_TOKEN to include them)"),
   );
 }
 
@@ -157,7 +215,7 @@ const out = {
     repos: user.repositories.totalCount,
     followers: user.followers.totalCount,
   },
-  calendar: { source: calendarSource, from: day(from), to: day(to), days },
+  calendar: { source: calendarSource, privateIncluded, from: day(from), to: day(to), days },
   languages: [...languageSizes.values()].sort((a, b) => b.size - a.size),
   repos: repos.map((r) => ({
     name: r.name,
