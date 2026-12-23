@@ -376,7 +376,9 @@ export function streakCard({ data }, theme) {
   out.push(text(gx + 40 + 5 * 17 + 6, legendY + 10, 12, theme.muted, "More"));
   const source =
     data.calendar.source === "search"
-      ? "counted from public commits, pull requests and issues (GitHub search)"
+      ? data.calendar.privateIncluded
+        ? "public and private commits, PRs, issues and new repositories"
+        : "counted from public commits, PRs, issues and new repositories"
       : data.calendar.source === "graphql"
         ? "GitHub contribution calendar, last 12 months"
         : "sample data";
@@ -475,14 +477,28 @@ export function projectCard({ data }, theme, project) {
 
 // 9. Links ---------------------------------------------------------------------------------------
 
-export function linkCard(_ctx, theme, link) {
-  const W = 300;
+export function linkCard({ config }, theme, link) {
+  // Four buttons sit at 23% of the README; a fifth makes them narrower (19%) to keep one row.
+  const compact = config.links.length > 4;
+  const W = compact ? 240 : 300;
   const H = 96;
   const motion = new Motion(10);
+  if (compact) {
+    // Icon and label on top, the handle across the full width underneath (fits an email address).
+    const out = [
+      `<g class="${motion.cls("pop", 0.03)}">${icon({ slug: link.icon, fallback: link.fallback }, 18, 18, 26, theme.card, theme.text)}</g>`,
+      `<g class="${motion.cls("rise", 0.07)}">${text(54, 38, 17, theme.text, link.label, { bold: true })}</g>`,
+      `<g class="${motion.cls("fade", 0.1)}">${text(18, 74, 11.5, theme.muted, truncate(link.handle, 11.5, W - 30))}</g>`,
+    ];
+    [0, 1, 2].forEach((i) => out.push(rect(W - 44 + i * 9, 24, 6, 6, 1.2, theme.sq[2 + i], motion.cls("pop", 0.12 + i * 0.02))));
+    return { w: W, h: H, motion, body: out.join(""), title: `${link.label}: ${link.handle}`, desc: `Link to ${link.label} (${link.handle}).` };
+  }
+  const iconSize = 36;
+  const tx = 76;
   const out = [
-    `<g class="${motion.cls("pop", 0.03)}">${icon({ slug: link.icon, fallback: link.fallback }, 24, 30, 36, theme.card, theme.text)}</g>`,
-    `<g class="${motion.cls("rise", 0.07)}">${text(76, 44, 18, theme.text, link.label, { bold: true })}</g>`,
-    `<g class="${motion.cls("fade", 0.1)}">${text(76, 67, 13, theme.muted, truncate(link.handle, 13, W - 76 - 40))}</g>`,
+    `<g class="${motion.cls("pop", 0.03)}">${icon({ slug: link.icon, fallback: link.fallback }, 24, (H - iconSize) / 2, iconSize, theme.card, theme.text)}</g>`,
+    `<g class="${motion.cls("rise", 0.07)}">${text(tx, 44, 18, theme.text, link.label, { bold: true })}</g>`,
+    `<g class="${motion.cls("fade", 0.1)}">${text(tx, 66, 13, theme.muted, truncate(link.handle, 13, W - tx - 40))}</g>`,
   ];
   [[0, 0], [1, 1], [0, 2]].forEach(([dx, dy], i) =>
     out.push(rect(W - 36 + dx * 7, 37 + dy * 7, 6, 6, 1.2, theme.accent, motion.cls("pop", 0.12 + i * 0.02))),

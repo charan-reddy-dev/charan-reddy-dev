@@ -17,12 +17,12 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg"><img alt="GitHub stats. 392 commits, 34 PRs, 8 issues, 23 stars, 23 repos." src="profile/cards/stats-light.svg" width="49%"></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg"><img alt="Languages. Python 80%, TypeScript 11%, HTML 4%, CSS 3%, JavaScript 2% of code in public repositories, excluding Jupyter Notebook." src="profile/cards/languages-light.svg" width="49%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg"><img alt="GitHub stats. 397 commits, 35 PRs, 8 issues, 23 stars, 23 repos." src="profile/cards/stats-light.svg" width="49%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg"><img alt="Languages. Python 79%, TypeScript 11%, HTML 4%, CSS 3%, JavaScript 3% of code in public repositories, excluding Jupyter Notebook." src="profile/cards/languages-light.svg" width="49%"></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg"><img alt="Contribution streak. 423 contributions in the last 12 months; current streak 2 days; longest streak 10 days (26 Sept 2026 - 5 Oct 2026). Source: counted from public commits, pull requests and issues (GitHub search)." src="profile/cards/streak-light.svg" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg"><img alt="Contribution streak. 463 contributions in the last 12 months; current streak 2 days; longest streak 10 days (26 Sept 2026 - 5 Oct 2026). Source: public and private commits, PRs, issues and new repositories." src="profile/cards/streak-light.svg" width="100%"></picture>
 </p>
 
 <p align="center">
@@ -45,10 +45,11 @@
 </p>
 
 <p align="center">
-  <a href="https://www.instagram.com/charan.kumar.reddyb/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-instagram-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-instagram-light.svg"><img alt="Instagram: @charan.kumar.reddyb. Link to Instagram (@charan.kumar.reddyb)." src="profile/cards/link-instagram-light.svg" width="23%"></picture></a>
-  <a href="https://github.com/charan-reddy-dev"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-github-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-github-light.svg"><img alt="GitHub: charan-reddy-dev. Link to GitHub (charan-reddy-dev)." src="profile/cards/link-github-light.svg" width="23%"></picture></a>
-  <a href="https://www.linkedin.com/in/b-charan-kumar-reddy/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-linkedin-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-linkedin-light.svg"><img alt="LinkedIn: b-charan-kumar-reddy. Link to LinkedIn (b-charan-kumar-reddy)." src="profile/cards/link-linkedin-light.svg" width="23%"></picture></a>
-  <a href="mailto:charan.workmaill@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-email-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-email-light.svg"><img alt="Email: charan.workmaill@gmail.com. Link to Email (charan.workmaill@gmail.com)." src="profile/cards/link-email-light.svg" width="23%"></picture></a>
+  <a href="https://www.instagram.com/charan.kumar.reddyb/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-instagram-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-instagram-light.svg"><img alt="Instagram: @charan.kumar.reddyb. Link to Instagram (@charan.kumar.reddyb)." src="profile/cards/link-instagram-light.svg" width="19%"></picture></a>
+  <a href="https://github.com/charan-reddy-dev"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-github-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-github-light.svg"><img alt="GitHub: charan-reddy-dev. Link to GitHub (charan-reddy-dev)." src="profile/cards/link-github-light.svg" width="19%"></picture></a>
+  <a href="https://www.linkedin.com/in/b-charan-kumar-reddy/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-linkedin-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-linkedin-light.svg"><img alt="LinkedIn: b-charan-kumar-reddy. Link to LinkedIn (b-charan-kumar-reddy)." src="profile/cards/link-linkedin-light.svg" width="19%"></picture></a>
+  <a href="https://x.com/Charan8reddy"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-x-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-x-light.svg"><img alt="X: @Charan8reddy. Link to X (@Charan8reddy)." src="profile/cards/link-x-light.svg" width="19%"></picture></a>
+  <a href="mailto:charan.workmaill@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-email-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-email-light.svg"><img alt="Email: charan.workmaill@gmail.com. Link to Email (charan.workmaill@gmail.com)." src="profile/cards/link-email-light.svg" width="19%"></picture></a>
 </p>
 
 <p align="center">
@@ -71,6 +72,6 @@ SDE · FDE · AI-Infra · B.Tech CSE '27 · open to SDE-I / SWE-I roles
 - [Smart Loan Recovery](https://github.com/charan-reddy-dev/Smart-Loan-Recovery-System-with-Machine-Learning-): Leak-free credit risk (PD, LGD, EAD, expected loss) and recovery prioritisation with SHAP explanations. (caught a 93.5%-accuracy leak, rebuilt leak-free)
 - [TicketLens](https://github.com/charan-reddy-dev/ticketlens): IT ticket triage comparing TF-IDF + LR, a Keras CNN and DistilBERT + LoRA, served by FastAPI with PII scrubbing. (3 models, 1 test set · 66 tests · live demo)
 
-[Portfolio](https://bcharan.vercel.app/) · [Instagram](https://www.instagram.com/charan.kumar.reddyb/) · [GitHub](https://github.com/charan-reddy-dev) · [LinkedIn](https://www.linkedin.com/in/b-charan-kumar-reddy/) · [Email](mailto:charan.workmaill@gmail.com)
+[Portfolio](https://bcharan.vercel.app/) · [Instagram](https://www.instagram.com/charan.kumar.reddyb/) · [GitHub](https://github.com/charan-reddy-dev) · [LinkedIn](https://www.linkedin.com/in/b-charan-kumar-reddy/) · [X](https://x.com/Charan8reddy) · [Email](mailto:charan.workmaill@gmail.com)
 
 </details>

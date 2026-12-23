@@ -10,6 +10,9 @@ import sharp from "sharp";
 const ROOT = new URL("../", import.meta.url);
 const CARDS = new URL("cards/", import.meta.url);
 const OUT = new URL(".check/", import.meta.url);
+const config = JSON.parse(await readFile(new URL("config.json", import.meta.url), "utf8"));
+const compactLinks = config.links.length > 4;
+const LINK_WIDTH = compactLinks ? `${Math.floor(97 / config.links.length)}%` : "23%";
 const problems = [];
 const fail = (file, message) => problems.push(`${file}: ${message}`);
 
@@ -22,7 +25,7 @@ const SIZES = {
 };
 const expectedSize = (name) => {
   if (name.startsWith("project-")) return [630, 240];
-  if (name.startsWith("link-")) return [300, 96];
+  if (name.startsWith("link-")) return [compactLinks ? 240 : 300, 96];
   return SIZES[name] ?? [1280, null];
 };
 
@@ -76,7 +79,7 @@ for (const [block] of pictures) {
     continue;
   }
   if (!img[1].trim()) fail("README.md", `empty alt for ${img[2]}`);
-  if (!["100%", "49%", "23%"].includes(img[3])) fail("README.md", `unexpected width ${img[3]}`);
+  if (!["100%", "49%", LINK_WIDTH].includes(img[3])) fail("README.md", `unexpected width ${img[3]}`);
   for (const path of [dark, light, img[2]]) {
     try {
       await stat(new URL(path, ROOT));
@@ -85,7 +88,7 @@ for (const [block] of pictures) {
     }
   }
   const name = img[2].match(/cards\/(.+)-light\.svg/)?.[1] ?? "";
-  const want = name.startsWith("link-") ? "23%" : ["stats", "languages"].includes(name) || name.startsWith("project-") ? "49%" : "100%";
+  const want = name.startsWith("link-") ? LINK_WIDTH : ["stats", "languages"].includes(name) || name.startsWith("project-") ? "49%" : "100%";
   if (img[3] !== want) fail("README.md", `${name} should be ${want}, is ${img[3]}`);
 }
 for (const m of readme.matchAll(/<a href="([^"]+)"><picture>[\s\S]*?cards\/((?:project|link)-[^"]+)-light\.svg/g))
