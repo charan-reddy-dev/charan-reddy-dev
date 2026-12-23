@@ -3,7 +3,7 @@
 // 1280 wide, half-width cards 630.
 
 import { createHash } from "node:crypto";
-import { calendarWeeks, formatDate, languageShares, levelFor, seeded, streaks } from "./data.mjs";
+import { calendarWeeks, formatDate, languageShares, quartileLevels, seeded, streaks } from "./data.mjs";
 import { icon } from "./icons.mjs";
 import { pixelText } from "./pixelfont.mjs";
 import { esc, heading, Motion, n, textWidth, truncate, wrap } from "./svg.mjs";
@@ -332,7 +332,7 @@ export function streakCard({ data }, theme) {
   const days = data.calendar.days;
   const weeks = calendarWeeks(days);
   const s = streaks(days);
-  const max = Math.max(0, ...days.map((d) => d.count));
+  const level = quartileLevels(days);
   const out = [heading(theme, 40, 50, "contributions", "git log --since='1 year ago'", motion)];
   const [gx, gy, pitch, cell] = [40, 98, 17, 13];
   const pos = new Map();
@@ -357,7 +357,7 @@ export function streakCard({ data }, theme) {
       if (!day) return;
       const [x, y] = [gx + wi * pitch, gy + di * pitch];
       pos.set(day.date, [x, y]);
-      out.push(rect(x, y, cell, cell, 2.5, theme.sq[levelFor(day.count, max)], motion.cls("pop", 0.02 + (0.2 * wi) / weeks.length + 0.002 * di)));
+      out.push(rect(x, y, cell, cell, 2.5, theme.sq[level(day.count)], motion.cls("pop", 0.02 + (0.2 * wi) / weeks.length + 0.002 * di)));
     });
   });
   if (s.longest.length) {
