@@ -1,0 +1,64 @@
+name: Profile cards
+
+# Redraws the animated SVG cards and README.md from profile/config.json and fresh public GitHub
+# data: every day, by hand, and when profile/ changes (but not when only profile/cards/ changes,
+# which is what this workflow itself commits). Pushes made with GITHUB_TOKEN do not start new
+# workflow runs, so the commit below cannot loop.
+
+on:
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+  push:
+    branches: ["main"]
+    paths:
+      - "profile/**"
+      - "!profile/cards/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/profile-cards.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-cards
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci --no-audit --no-fund
+
+      - name: Fetch public GitHub data
+        run: node profile/fetch.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Render cards and README
+        run: node profile/render.mjs
+
+      - name: Check cards
+        run: node profile/check.mjs
+
+      - name: Commit if anything changed
+        run: |
+          git add README.md profile/cards
+          if git diff --cached --quiet; then
+            echo "Cards are up to date; nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(profile): redraw cards from $(date -u +%Y-%m-%d) data"
+          git push
